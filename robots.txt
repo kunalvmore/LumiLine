@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lumiline.app/sitemap.xml
