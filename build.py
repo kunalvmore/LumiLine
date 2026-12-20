@@ -1,8 +1,9 @@
 # Builds the LumiLine website. Edit DOMAIN / EMAIL / APP_STORE_URL, then run: python3 build.py
 import os
-DOMAIN='lumiline.app'                 # PLACEHOLDER: your real domain
+DOMAIN='kunalvmore.github.io/LumiLine'   # GitHub Pages. Change to your own domain later
 EMAIL='mkunal065@gmail.com'           # support email
-APP_STORE_URL='#download'             # PLACEHOLDER: App Store link once the app is live
+APP_ID='6849610210'                   # App Store Connect › App Information › Apple ID
+APP_STORE_URL=f'https://apps.apple.com/app/id{APP_ID}'
 OUT=os.path.dirname(os.path.abspath(__file__))
 
 def ic(d,cls=''):
@@ -60,6 +61,7 @@ def head(title,desc,path=''):
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#0A0A0B">
+<meta name="apple-itunes-app" content="app-id={APP_ID}">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
@@ -133,7 +135,7 @@ home=head('LumiLine: the teleprompter that listens, for iPhone and iPad','Read a
 <span class="chip">{BARS}The teleprompter that listens · iPhone and iPad</span>
 <h1 class="serif">Read a script.<br><span class="it">Sound like you didn’t.</span></h1>
 <p class="lead">LumiLine scrolls your script as you speak, keeps it right under the camera, and shows you which line to fix. So your take sounds like you, not like reading.</p>
-<div class="hero-actions">{store()}<a class="ghost" href="#demo">▶ Watch it work</a></div>
+<div class="hero-actions">{store()}<a class="ghost" href="#demo">▶ Watch it work</a><a class="qr-chip" href="{APP_STORE_URL}"><span class="qr"><img src="assets/img/appstore-qr.svg" alt="QR code for LumiLine on the App Store" width="64" height="64"></span><span>Scan with<br>your iPhone</span></a></div>
 <p class="hero-meta">First take free · No account · Nothing uploaded</p>
 <div class="stage" aria-hidden="true"><div class="fan">
 <div class="side l">{phone_shot("Script editor: a script with [cues], read time at the bottom, Record button",.86)}</div>
@@ -218,7 +220,7 @@ home=head('LumiLine: the teleprompter that listens, for iPhone and iPad','Read a
 </div></section>
 
 <section id="download"><div class="wrap"><div class="final">
-<h2 class="serif">Look at the lens,<br><span class="it">not the words.</span></h2><p class="muted" style="font-size:18px">Your first take is free, with the full fluff check.</p>{store()}<p class="fine">No account · No card · iPhone and iPad, iOS 26+</p>
+<h2 class="serif">Look at the lens,<br><span class="it">not the words.</span></h2><p class="muted" style="font-size:18px">Your first take is free, with the full fluff check.</p>{store()}<div class="qr-card"><a class="qr" href="{APP_STORE_URL}"><img src="assets/img/appstore-qr.svg" alt="QR code for LumiLine on the App Store" width="112" height="112"></a><span class="qr-text"><b class="wide-only">Or scan with your iPhone camera</b><b class="narrow-only">Sharing with a friend?</b><span class="wide-only">Opens LumiLine on the App Store</span><span class="narrow-only">Their iPhone camera can scan this</span></span></div><p class="fine">No account · No card · iPhone and iPad, iOS 26+</p>
 </div></div></section>
 </main>
 '''+FOOT

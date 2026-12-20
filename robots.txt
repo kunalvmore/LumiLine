@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://lumiline.app/sitemap.xml
+Sitemap: https://kunalvmore.github.io/LumiLine/sitemap.xml
